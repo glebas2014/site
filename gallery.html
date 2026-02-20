@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Галерея AK-47 | CS2{% endblock %}
+{% block extra_head %}
+<style>
+  .hero {
+    background: linear-gradient(135deg, rgba(255, 140, 50, 0.1), rgba(255, 179, 71, 0.05));
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+    border-radius: 18px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .category-section {
+    margin-bottom: 3rem;
+  }
+  .category-title {
+    font-family: "Staatliches", "Space Grotesk", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange-strong);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(255, 140, 50, 0.3);
+  }
+  .skin-list {
+    list-style: none;
+    padding: 0;
+  }
+  .skin-item {
+    background: rgba(15, 18, 30, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.8rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  .skin-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 25px rgba(255, 140, 50, 0.2);
+    border-color: rgba(255, 140, 50, 0.3);
+  }
+  .skin-link {
+    color: var(--orange-soft) !important;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  .skin-link:hover {
+    color: var(--orange-strong) !important;
+  }
+  .skin-count {
+    background: rgba(255, 140, 50, 0.2);
+    color: var(--orange-strong);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="hero text-light">
+    <span class="pill-tag text-warning mb-3 d-inline-block">CS2 коллекция</span>
+    <h1 class="display-5 display-font accent-text">ПОЛНАЯ КОЛЛЕКЦИЯ СКИНОВ</h1>
+    <p class="lead text-muted fst-italic">
+      Все легендарные скины Counter-Strike 2 по категориям оружия с прямыми ссылками на Steam Market.
+    </p>
+  </div>
+
+  {% for weapon_category, weapon_skins in skins.items() %}
+  <div class="category-section">
+    <h2 class="category-title">
+      {{ weapon_category }}
+      <span class="skin-count ms-2">{{ weapon_skins|length }} скинов</span>
+    </h2>
+    <ul class="skin-list">
+      {% for skin in weapon_skins %}
+      <li class="skin-item">
+        <a href="{{ skin.market_url }}" target="_blank" class="skin-link">
+          {{ skin.name }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация | CS2 Skins Gallery{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card auth-card">
+        <div class="card-body p-4">
+          <h2 class="mb-3 text-center display-font accent-text">Создать аккаунт</h2>
+          <p class="text-center text-muted mb-4 fst-italic">
+            Войдите в мир легендарных скинов CS2
+          </p>
+
+          <form method="post">
+            <div class="mb-3">
+              <label for="username" class="form-label">Имя пользователя</label>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+                required
+                placeholder="Введите имя пользователя"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Пароль</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+                placeholder="Введите пароль"
+                minlength="6"
+              />
+              <small class="text-muted">Минимум 6 символов</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirm_password" class="form-label">Подтвердите пароль</label>
+              <input
+                type="password"
+                class="form-control"
+                id="confirm_password"
+                name="confirm_password"
+                required
+                placeholder="Введите пароль еще раз"
+                minlength="6"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 fw-bold">
+              Зарегистрироваться
+            </button>
+          </form>
+
+          <div class="text-center mt-3">
+            <p class="mb-0">
+              Уже есть аккаунт?
+              <a href="{{ url_for('login') }}" class="accent-text">Войдите</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
